@@ -1,0 +1,741 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GJ Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Jura:wght@600;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #fff5e0;
+    --ink: #180057;
+    --periwinkle: #4f5789;
+    --black: #14171a;
+    --border: #d6d6d6;
+    --gutter: clamp(16px, 4vw, 56px);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--black);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .display {
+    font-family: "Jura", sans-serif;
+    font-weight: 600;
+    font-size: clamp(44px, 6.2vw, 85px);
+    line-height: 1.15;
+    margin: 0;
+    text-align: center;
+  }
+  .h2 {
+    font-family: "Jura", sans-serif;
+    font-weight: 700;
+    font-size: clamp(24px, 3vw, 32px);
+    margin: 0 0 16px;
+  }
+
+  /* ---------- Header ---------- */
+  .banner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1440 / 197;
+    background: var(--cream);
+    overflow: hidden;
+  }
+  .banner img { position: absolute; max-width: none; }
+  .banner a.home-link { position: absolute; left: calc(639 / 1440 * 100%); top: calc(16 / 197 * 100%); width: calc(147 / 1440 * 100%); height: calc(169 / 197 * 100%); z-index: 2; border-radius: 50%; }
+  .banner a.home-link:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+  .nav {
+    position: sticky; top: 0; z-index: 20;
+    background: var(--ink);
+    height: 80px;
+    display: flex; justify-content: center; align-items: stretch;
+  }
+  .nav > ul { list-style: none; margin: 0; padding: 0; display: flex; }
+  .nav > ul > li { position: relative; display: flex; }
+  .nav > ul > li > a, .nav > ul > li > button {
+    width: clamp(96px, 13.3vw, 191px);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--cream); text-decoration: none;
+    font: 600 16px/1.4 "Inter", sans-serif;
+    background: none; border: 0; cursor: pointer;
+  }
+  .nav > ul > li > a:hover, .nav > ul > li > button:hover,
+  .nav > ul > li > a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  .dropdown {
+    display: none;
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    width: 160px; margin: 0; padding: 4px 16px 8px;
+    list-style: none;
+    background: var(--cream);
+    box-shadow: 0 6px 16px rgba(24, 0, 87, .18);
+  }
+  .dropdown a, .dropdown span {
+    display: block;
+    font: 300 16px/35px "Inter", sans-serif;
+    color: var(--ink); text-decoration: none;
+  }
+  .dropdown a:hover { text-decoration: underline; }
+  .dropdown span { opacity: .45; cursor: default; }
+  .has-dropdown:hover .dropdown,
+  .has-dropdown:focus-within .dropdown,
+  .has-dropdown.open .dropdown { display: block; }
+
+  /* ---------- Pages ---------- */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .title-band { padding: clamp(40px, 5vw, 54px) var(--gutter); }
+  .title-band .sub {
+    font: 700 clamp(20px, 2.4vw, 32px)/1.3 "Jura", sans-serif;
+    color: var(--periwinkle);
+    text-align: center; margin: 12px 0 0;
+  }
+  .ink-band { background: var(--ink); color: var(--cream); }
+
+  /* Home */
+  .hero {
+    position: relative; background: #fff;
+    height: clamp(260px, 28.4vw, 409px);
+    overflow: hidden;
+  }
+  .hero .slide {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity .8s ease;
+  }
+  .hero .slide.on { opacity: 1; }
+  .hero .slide img { max-height: 88%; width: auto; object-fit: contain; }
+  .hero-dots { position: absolute; bottom: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .hero-dots button { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; padding: 0; cursor: pointer; }
+  .hero-dots button[aria-current="true"] { background: var(--ink); }
+  .home-title { padding: 28px var(--gutter) 24px; }
+  .card-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 18px; padding: 36px clamp(16px, 2.85vw, 41px) 35px;
+  }
+  .tile {
+    background: #fff; aspect-ratio: 442 / 338;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    position: relative; overflow: hidden;
+    text-decoration: none; color: var(--ink);
+  }
+  .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .tile:hover img { transform: scale(1.03); }
+  .tile .label {
+    position: relative; z-index: 1;
+    background: var(--cream); color: var(--ink);
+    font: 700 18px/1.2 "Jura", sans-serif;
+    padding: 12px 16px;
+  }
+  .tile.type-tile { align-items: center; justify-content: center; }
+  .tile.type-tile .glyphs { font: 600 clamp(48px, 7vw, 110px)/1 "Jura", sans-serif; color: var(--ink); margin-bottom: 40px; }
+  .tile.type-tile .label { position: absolute; left: 0; right: 0; bottom: 0; }
+
+  /* Grid (Design & Branding) */
+  .grid-wrap { padding: 36px clamp(16px, 2.6vw, 38px) 60px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .grid a {
+    background: #fff; aspect-ratio: 442 / 338;
+    display: flex; align-items: center; justify-content: center;
+    color: #9a9a9a; text-decoration: none; font-size: 14px;
+    transition: outline-color .2s;
+    outline: 3px solid transparent; outline-offset: -3px;
+  }
+  .grid a:hover, .grid a:focus-visible { outline-color: var(--periwinkle); }
+
+  /* Detail carousel */
+  .carousel {
+    display: flex; gap: 29px; overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 63px calc((100% - min(62.6vw, 902px)) / 2) 0;
+    scrollbar-width: none;
+  }
+  .carousel::-webkit-scrollbar { display: none; }
+  .carousel .slide {
+    flex: 0 0 min(62.6vw, 902px);
+    aspect-ratio: 902 / 690;
+    background: #fff; scroll-snap-align: center;
+    display: flex; align-items: center; justify-content: center;
+    color: #9a9a9a; font-size: 14px;
+  }
+  .detail-copy { max-width: 835px; margin: 0 auto; padding: 48px var(--gutter) 80px; text-align: center; }
+  .detail-copy h2 { font: 700 32px/1.2 "Jura", sans-serif; margin: 0 0 18px; }
+  .detail-copy p { line-height: 40px; text-align: left; margin: 0; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .carousel-ctrls { display: flex; justify-content: center; gap: 12px; padding-top: 20px; }
+  .carousel-ctrls button, .back-link {
+    background: transparent; color: var(--cream);
+    border: 1.5px solid var(--cream); padding: 8px 16px;
+    font: 600 14px "Inter", sans-serif; cursor: pointer; text-decoration: none;
+  }
+  .back-row { padding: 24px var(--gutter) 0; }
+
+  /* About */
+  .about-body {
+    display: grid; grid-template-columns: minmax(0, 428px) minmax(0, 835px);
+    gap: clamp(24px, 4.3vw, 62px);
+    padding: 78px var(--gutter) 75px clamp(16px, 4.2vw, 61px);
+    align-items: start;
+  }
+  .about-photo { aspect-ratio: 428 / 439; overflow: hidden; box-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .about-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
+  .about-body p { line-height: 40px; margin: 0 0 40px; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .about-body p:last-child { margin-bottom: 0; }
+
+  /* Contact */
+  .contact-form { max-width: 852px; margin: 0 auto; padding: 56px var(--gutter) 110px; }
+  .contact-form fieldset { border: 0; padding: 0; margin: 0; }
+  .contact-form legend, .contact-form label { color: var(--cream); line-height: 40px; text-shadow: 0 4px 4px rgba(0,0,0,.25); }
+  .contact-form legend, .contact-form .lbl-strong { font-weight: 700; }
+  .req { color: var(--periwinkle); }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field { display: flex; flex-direction: column; margin-bottom: 33px; }
+  .field input, .field textarea {
+    background: transparent; color: var(--cream);
+    border: 2px solid var(--cream); border-radius: 0;
+    height: 74px; padding: 0 16px;
+    font: 400 16px "Inter", sans-serif;
+  }
+  .field textarea { height: 156px; padding: 14px 16px; resize: vertical; }
+  .field input:focus, .field textarea:focus { outline: 3px solid var(--periwinkle); outline-offset: 2px; }
+  .submit {
+    margin-top: 54px;
+    width: 161px; height: 74px;
+    background: var(--periwinkle); color: var(--cream);
+    border: 0; cursor: pointer;
+    font: 700 16px "Inter", sans-serif; letter-spacing: .02em;
+    text-shadow: 0 4px 4px rgba(0,0,0,.25);
+  }
+  .submit:hover { filter: brightness(1.12); }
+  .form-note { color: var(--cream); margin-top: 20px; min-height: 24px; }
+
+  /* Haritz / type page */
+  .type-copy { max-width: 1333px; margin: 0 auto; padding: 24px var(--gutter) 120px; font-weight: 600; color: #000; }
+  .type-copy p { margin: 0; }
+  .type-copy ul, .type-copy ol { margin: 0; padding-left: 24px; }
+
+  /* Case studies index */
+  .cs-index { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto; padding: 24px var(--gutter) 120px; }
+  .cs-card { background: var(--ink); color: var(--cream); text-decoration: none; display: flex; flex-direction: column; }
+  .cs-card .thumb { background: #fff; aspect-ratio: 16 / 10; overflow: hidden; }
+  .cs-card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+  .cs-card:hover .thumb img { transform: scale(1.03); }
+  .cs-card h2 { font: 700 28px "Jura", sans-serif; margin: 20px 24px 6px; }
+  .cs-card p { margin: 0 24px 24px; line-height: 1.5; opacity: .9; }
+
+  /* Case study column */
+  .cs-section { padding: 42px 0 60px; }
+  .cs-col { max-width: 640px; margin: 0 auto; padding: 0 clamp(16px, 7.8vw, 50px); }
+  .cs-cream { background: var(--cream); }
+  .cs-ink { background: var(--ink); color: var(--cream); }
+  .cs-light { background: #fcf6ea; }
+  .cs-col p { font-size: 20px; line-height: 1.21; margin: 0 0 56px; }
+  .cs-col .display { margin-bottom: 40px; }
+  .cs-ink .display { color: var(--cream); }
+  .cs-cream .display, .cs-light .display { color: var(--black); }
+  .card {
+    background: #fff; border: 1px solid var(--border);
+    padding: 28px; margin: 0 0 24px; color: var(--black);
+  }
+  .card .cap { font: 600 15px "Inter", sans-serif; color: #737373; margin: 0 0 14px; }
+  .card .cap.dark { color: #000; }
+  .card .bar { height: 2px; background: #e0e0e0; margin-bottom: 14px; }
+  .card img { width: 100%; height: auto; }
+  .swatches { display: flex; gap: 18px; flex-wrap: wrap; }
+  .swatches i { width: 46px; height: 46px; display: block; border: 1px solid transparent; }
+  .fonts { display: flex; justify-content: space-around; align-items: baseline; flex-wrap: wrap; gap: 12px; color: #454545; font-size: clamp(30px, 6vw, 44px); }
+  .f-avenir { font-family: "Avenir", "Avenir Next", "Nunito Sans", sans-serif; }
+  .f-lalezar { font-family: "Lalezar", sans-serif; }
+  .f-inter { font-family: "Inter", sans-serif; }
+  .logo-box { display: flex; align-items: center; justify-content: center; padding: 34px 20px; }
+  .corvid-logo { position: relative; width: 100%; max-width: 418px; aspect-ratio: 418 / 80; }
+  .corvid-logo img { position: absolute; max-width: none; }
+  .circle-art { position: relative; margin: 0 auto 32px; border-radius: 50%; }
+  .circle-art img { position: absolute; max-width: none; }
+  .pair { display: grid; grid-template-columns: 173fr 353fr; gap: 0; }
+  .pair img { height: 100%; object-fit: cover; }
+  .phone { max-width: 280px; margin: 0 auto 56px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .dash { margin: 0 0 40px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  .cs-nav { display: flex; justify-content: space-between; gap: 16px; max-width: 640px; margin: 0 auto; padding: 32px clamp(16px, 7.8vw, 50px) 64px; }
+  .cs-nav a { color: var(--ink); font: 600 16px "Inter", sans-serif; }
+
+  .footer { background: var(--ink); color: var(--cream); text-align: center; padding: 28px 16px; font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .card-row, .grid { grid-template-columns: 1fr 1fr; }
+    .about-body { grid-template-columns: 1fr; }
+    .about-photo { max-width: 428px; }
+    .cs-index { grid-template-columns: 1fr; }
+    .row-2 { grid-template-columns: 1fr; gap: 0; }
+    .about-body p, .detail-copy p { line-height: 30px; }
+  }
+  @media (max-width: 480px) {
+    .card-row, .grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .hero .slide, .tile img, .cs-card .thumb img { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="banner" aria-hidden="false">
+    <img src="assets/leaf-b.svg" alt="" style="left:calc(11/1440*100%);top:calc(24/197*100%);width:calc(160/1440*100%);height:calc(155/197*100%)">
+    <img src="assets/leaf-c.svg" alt="" style="left:calc(187/1440*100%);top:calc(34/197*100%);width:calc(258/1440*100%);height:calc(131/197*100%)">
+    <img src="assets/leaf-a.svg" alt="" style="left:calc(453/1440*100%);top:calc(21/197*100%);width:calc(160/1440*100%);height:calc(156/197*100%)">
+    <img src="assets/leaf-oval.svg" alt="" style="left:calc(639/1440*100%);top:calc(16/197*100%);width:calc(147/1440*100%);height:calc(169/197*100%)">
+    <img src="assets/logo-gj.svg" alt="" style="left:calc(664/1440*100%);top:calc(56/197*100%);width:calc(98/1440*100%);height:calc(99/197*100%)">
+    <img src="assets/leaf-b.svg" alt="" style="left:calc(814/1440*100%);top:calc(24/197*100%);width:calc(160/1440*100%);height:calc(155/197*100%)">
+    <img src="assets/leaf-c.svg" alt="" style="left:calc(994/1440*100%);top:calc(34/197*100%);width:calc(258/1440*100%);height:calc(131/197*100%)">
+    <img src="assets/leaf-a.svg" alt="" style="left:calc(1273/1440*100%);top:calc(21/197*100%);width:calc(160/1440*100%);height:calc(156/197*100%)">
+    <a class="home-link" href="#home" aria-label="GJ — home"></a>
+  </div>
+  <nav class="nav" aria-label="Main">
+    <ul>
+      <li class="has-dropdown">
+        <button type="button" aria-expanded="false" aria-controls="work-menu" id="work-btn">Work</button>
+        <ul class="dropdown" id="work-menu">
+          <li><a href="#case-studies">Case Studies</a></li>
+          <li><a href="#design-branding">Design/Branding</a></li>
+          <li><a href="#type-design">Type Design</a></li>
+          <li><span title="Coming soon">Book Arts</span></li>
+          <li><span title="Coming soon">Socials</span></li>
+        </ul>
+      </li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="page" id="page-home" data-route="home">
+  <div class="hero" aria-roledescription="carousel" aria-label="Work photos">
+    <div class="slide on"><img src="assets/prosody-final-design.png" alt="Prosody final app screens"></div>
+    <div class="slide"><img src="assets/corvid-dashboard.png" alt="Corvid Capital dashboard"></div>
+    <div class="slide"><img src="assets/prosody-system-map.png" alt="Prosody system map"></div>
+    <div class="slide"><img src="assets/corvid-final-design.png" alt="Corvid Capital final design"></div>
+    <div class="hero-dots" role="group" aria-label="Choose slide"></div>
+  </div>
+  <div class="home-title"><h1 class="display" style="color:var(--ink)">Recent Projects</h1></div>
+  <div class="ink-band">
+    <div class="card-row">
+      <a class="tile" href="#prosody"><img src="assets/prosody-final-design.png" alt=""><span class="label">Prosody</span></a>
+      <a class="tile" href="#corvid-capital"><img src="assets/corvid-dashboard.png" alt=""><span class="label">Corvid Capital</span></a>
+      <a class="tile type-tile" href="#type-design"><span class="glyphs" aria-hidden="true">Aa Hh</span><span class="label">Haritz — Type Design</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="page" id="page-case-studies" data-route="case-studies">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Case Studies</h1></div>
+  <div class="cs-index">
+    <a class="cs-card" href="#prosody">
+      <div class="thumb"><img src="assets/prosody-final-design.png" alt=""></div>
+      <h2>Prosody</h2>
+      <p>A mobile app and earpiece that help people recognize vocal emotion and navigate conflict.</p>
+    </a>
+    <a class="cs-card" href="#corvid-capital">
+      <div class="thumb"><img src="assets/corvid-dashboard.png" alt=""></div>
+      <h2>Corvid Capital</h2>
+      <p>A banking web app that helps people with tipped income save toward a big goal.</p>
+    </a>
+  </div>
+</section>
+
+<!-- ============ PROSODY ============ -->
+<article class="page" id="page-prosody" data-route="prosody">
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h1 class="display">Prosody</h1>
+      <div class="card">
+        <p class="cap dark" style="color:var(--black)">High Contrast, Accessable, Simple</p>
+        <div class="bar"></div>
+        <div class="swatches" aria-label="Color palette">
+          <i style="background:#0040ff" title="#0040FF"></i>
+          <i style="background:#595959" title="#595959"></i>
+          <i style="background:#fff;border-color:#595959" title="#FFFFFF"></i>
+        </div>
+      </div>
+      <div class="card">
+        <p class="cap dark">Uplifting &amp; Supportive</p>
+        <div class="bar"></div>
+        <div class="logo-box"><img src="assets/prosody-logo.svg" alt="Prosody logo" style="width:100%;max-width:370px"></div>
+      </div>
+      <div class="card" style="margin-bottom:48px">
+        <div class="bar"></div>
+        <div class="fonts"><span class="f-avenir">Avenir</span><span class="f-lalezar">Lalezar</span><span class="f-inter">Inter</span></div>
+      </div>
+      <h2 class="h2">What is it?</h2>
+      <p>Prosody is a mobile app made for people who struggle with conflict resolution and recognizing facial expressions due to low vision, autism, prosopagnosia, etc. This app connects to a ear piece device called Prosoty which will alert an individual if a situation is becoming unsafe by listening to changes in vocal inflection. The app not only helps you connect and access prosody but it also tests you by playing audio recordings of different vocal inflection and severity levels categorized by emotion to help individuals practice recognition skills as well as including a journaling, therapy, and global feature.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-ink">
+    <div class="cs-col">
+      <h2 class="display">Process</h2>
+      <div class="circle-art" style="width:225px;height:225px">
+        <img src="assets/prosody-persona-circle.svg" alt="" style="inset:0;width:100%;height:100%">
+        <img src="assets/prosody-persona-icon.svg" alt="Line illustration of Charlie, the persona" style="left:37px;top:21px;width:154.5px;height:182px">
+      </div>
+      <h3 class="h2">Persona</h3>
+      <p>Charlie is a 24-year-old young professional in Reno, Nevada, who works full time at an office and wants to get along with his coworkers. He has low vision and trouble recognizing faces, so he often can't tell when someone is upset. Small misunderstandings turn into conflicts he doesn't know how to resolve, and he tends to avoid people afterward. Team lunches and after-work events haven't helped, because he keeps missing cues like someone being sad or angry.</p>
+      <h3 class="h2">Intentional Decisions</h3>
+      <p>Prosody was designed with the intent of being simplistic and not overwhelming for the user. I wanted to use simple line art graphics over photography and illustration. The user flow is intentionally simplistic so it is easy to navigate for low vision individuals and the text size is intentionally enlarged and stylistically simplistic.</p>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">System Map</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-system-map.png" alt="Prosody system map: opening screen, home, profile, and six sections — Journal, Prosody, Vocal Practice, Anger Practice, Therapy, Friends">
+      </figure>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">User Flow</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-user-flow.png" alt="Prosody user flow diagram">
+      </figure>
+      <h3 class="h2">Wiring</h3>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Figure</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-wiring.png" alt="Prosody prototype wiring">
+      </figure>
+      <h3 class="h2">Trial and Error</h3>
+      <p style="margin-bottom:32px">Although my original design is not a far cry from my final revised one, there are a few key things that I changed. Initially, my light blue color palette was not high enough contrast for people with low vision to clearly see and my typography was far too small and dense. The main user interactive element of Prosody included a visually overcomplicated screen with little interaction or flow.</p>
+      <figure class="card" style="margin:0">
+        <figcaption class="cap">Figure</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-trial.png" alt="Original Prosody screens before revision">
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h2 class="display">Final<br>Product</h2>
+      <h3 class="h2">Whats Unique?</h3>
+      <p>Although there are apps like “Be my Eyes” that allow volunteers to help completely blind people with certain tasks via video call, there are no apps on the market that tackle the actual problem of not being able to recognize facial expressions or handle the conflict that can arise from this. As for the actual Prosody listening device, there are apps that can read for individuals or describe the scene in front of them, but there is nothing that actually warns them about potential danger or that senses potential conflict. The prosody app combines both into something that is easy to use and accessible for a wider range of people.</p>
+      <img class="phone" src="assets/prosody-screen.png" alt="Prosody opening screen on a phone">
+      <figure class="card" style="margin:0">
+        <figcaption class="cap">Final Design</figcaption>
+        <div class="bar"></div>
+        <img src="assets/prosody-final-design.png" alt="All final Prosody screens">
+      </figure>
+    </div>
+  </section>
+  <div class="cs-nav"><a href="#case-studies">← All case studies</a><a href="#corvid-capital">Corvid Capital →</a></div>
+</article>
+
+<!-- ============ CORVID CAPITAL ============ -->
+<article class="page" id="page-corvid-capital" data-route="corvid-capital">
+  <section class="cs-section cs-cream">
+    <div class="cs-col">
+      <h1 class="display">Corvid Capital</h1>
+      <div class="card">
+        <p class="cap dark" style="color:var(--black)">High Contrast, Accessable, Simple</p>
+        <div class="bar"></div>
+        <div class="swatches" aria-label="Color palette">
+          <i style="background:#3e04a9" title="#3E04A9"></i>
+          <i style="background:#ffcd06" title="#FFCD06"></i>
+          <i style="background:#ac00db" title="#AC00DB"></i>
+          <i style="background:#180057" title="#180057"></i>
+          <i style="background:#f5f5f5;border-color:#b8b8b8" title="#F5F5F5"></i>
+        </div>
+      </div>
+      <div class="card">
+        <p class="cap dark">Uplifting &amp; Supportive</p>
+        <div class="bar"></div>
+        <div class="logo-box" style="background:var(--ink)">
+          <div class="corvid-logo" role="img" aria-label="Corvid Capital logo">
+            <img src="assets/corvid-logo-mark.svg" alt="" style="left:0;top:0;width:21.05%;height:100%">
+            <img src="assets/corvid-logo-eye.svg" alt="" style="left:10.29%;top:36.75%;width:6.2%;height:32%">
+            <img src="assets/corvid-logo-sparkle.svg" alt="" style="left:17.7%;top:12.25%;width:8.52%;height:40.5%">
+            <img src="assets/corvid-logo-text.svg" alt="" style="left:22.97%;top:38.6%;width:77.03%;height:57.5%">
+          </div>
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:48px">
+        <div class="bar"></div>
+        <div class="fonts"><span class="f-lalezar">Lalezar</span><span class="f-inter">Inter</span></div>
+      </div>
+      <h2 class="h2">What is it?</h2>
+      <p>Corvid Capital is a banking and financial web app that helps people save up for a big goal. It is designed specifically for people working a job where they get a scheduled paycheck but also get additional cash through tips. It allows them to track that cash and put it towards their goal if they choose to do so.</p>
+    </div>
+  </section>
+
+  <section class="cs-section cs-ink">
+    <div class="cs-col">
+      <h2 class="display">Process</h2>
+      <img src="assets/corvid-persona.png" alt="Anne, the persona, holding her child" style="width:289px;margin:0 auto 32px">
+      <h3 class="h2">Persona</h3>
+      <p>Anne is a 25 year old single mom who works as a waitress and gets irregular tips that are season dependent. She is living in an apartment and wants to take a loan out on a home so that her and her child have more space and a place to call their own</p>
+      <h3 class="h2">Intentional Decisions</h3>
+      <p>Corvid Capital was designed with the intent of being fun and bright. I wanted to use fun illustrations that made the web app feel less intimidating than traditional banking apps, especially since the user is a young adult in her 20s. It was vital to me that every screen I designed was fully built out before introducing Claude.</p>
+      <h3 class="h2">Financial Research</h3>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Initial Research</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-research.png" alt="Initial financial research notes">
+      </figure>
+      <h3 class="h2">Wireframes</h3>
+      <figure class="card" style="margin:0 0 24px">
+        <figcaption class="cap">All wireframes</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-wireframes.png" alt="All Corvid Capital wireframes">
+      </figure>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Final Wireframes</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-final-wireframes.png" alt="Final Corvid Capital wireframes">
+      </figure>
+      <h3 class="h2">Corvid</h3>
+      <p style="margin-bottom:32px">my raven mascot which checks in with Anne on her financial progress and gives her advice and progress reports. Ravens are part of the Corvid family which is an extremely smart and crafty group of birds making them perfect financial managers.</p>
+      <div class="circle-art" style="width:299px;max-width:100%;aspect-ratio:1;margin-bottom:56px">
+        <img src="assets/corvid-mascot-circle.svg" alt="" style="inset:0;width:100%;height:100%">
+        <img src="assets/corvid-crow-outline.svg" alt="" style="left:12.7%;top:13.4%;width:67.9%;height:74.6%">
+        <img src="assets/corvid-crow-body.svg" alt="Corvid, the raven mascot" style="left:16.6%;top:17.1%;width:65.2%;height:66.1%">
+      </div>
+      <h3 class="h2">Design System Library</h3>
+      <figure class="card" style="margin:0 0 56px">
+        <figcaption class="cap">Design System</figcaption>
+        <div class="bar"></div>
+        <div class="pair">
+          <img src="assets/corvid-ds-2.png" alt="Design system components">
+          <img src="assets/corvid-ds-1.png" alt="Design system buttons and states" style="object-position:30% 50%">
+        </div>
+      </figure>
+      <h3 class="h2">Claude Code</h3>
+      <p style="margin-bottom:32px">For this project I was challenged to use Claude Code as a part of this project. The wireframes, illustrations, colors, layouts, etc. are all created entirely by myself, as I waited to implement this software until the very end of the project. It helped create different states for each of my main screens as well as collaborate on a new 5th screen catered to my users specific needs based off of all my previous work. I included a write up analyzing every change Claude made as well as what I improved and changed. AI usage can be incredibly harmful to the environment, jobs, and frontline communities. I believe in using AI in a sparing and an incredibly limited capacity.</p>
+      <figure class="card" style="margin:0">
+        <figcaption class="cap">Design System</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-claude.png" alt="Screens refined with Claude Code">
+      </figure>
+    </div>
+  </section>
+
+  <section class="cs-section cs-light">
+    <div class="cs-col">
+      <h2 class="display">Final<br>Product</h2>
+      <h3 class="h2">Whats Unique?</h3>
+      <p style="margin-bottom:40px">This app accounts for cash tips in addition to a scheduled digital payment. Since tips are in cash, Anne is not able to see how they are affecting her goal or progress but tips page lets her change that. She can log the tips she makes and when she is ready to deposit them, she can drop them off at the atm and Corvid Capital will then update the amount added towards her goal. The mascot also appears on this page telling her about her tips for the week and there is also a bar chart showing her a tip breakdown for each week as well as a tip estimate so she can see how the holidays might affect her tips.</p>
+      <img class="dash" src="assets/corvid-dashboard.png" alt="Corvid Capital dashboard: monthly pay, savings goal, allocation bar and upcoming payments">
+      <figure class="card" style="margin:0">
+        <figcaption class="cap">Final Design</figcaption>
+        <div class="bar"></div>
+        <img src="assets/corvid-final-design.png" alt="All final Corvid Capital screens">
+      </figure>
+    </div>
+  </section>
+  <div class="cs-nav"><a href="#prosody">← Prosody</a><a href="#case-studies">All case studies →</a></div>
+</article>
+
+<!-- ============ DESIGN & BRANDING (grid) ============ -->
+<section class="page" id="page-design-branding" data-route="design-branding">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Design &amp; Branding</h1></div>
+  <div class="ink-band grid-wrap">
+    <div class="grid">
+      <a href="#event-poster">Event Poster</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+      <a href="#event-poster">Project image</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DESIGN & BRANDING (detail) ============ -->
+<section class="page" id="page-event-poster" data-route="event-poster">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Design &amp; Branding</h1></div>
+  <div class="ink-band">
+    <div class="back-row"><a class="back-link" href="#design-branding">← Back to grid</a></div>
+    <div class="carousel" id="poster-carousel" tabindex="0" aria-label="Event Poster images">
+      <div class="slide">Event Poster — image 1</div>
+      <div class="slide">Event Poster — image 2</div>
+      <div class="slide">Event Poster — image 3</div>
+    </div>
+    <div class="carousel-ctrls">
+      <button type="button" data-dir="-1" aria-label="Previous image">‹ Prev</button>
+      <button type="button" data-dir="1" aria-label="Next image">Next ›</button>
+    </div>
+    <div class="detail-copy">
+      <h2>Event Poster</h2>
+      <p>I was born and raised in Reno, Nevada, where I love spending time with my four pigeons, ten chickens, cat, rabbit, and isopods and shooting film!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HARITZ (Type Design) ============ -->
+<section class="page" id="page-type-design" data-route="type-design">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">Haritz</h1></div>
+  <div class="type-copy">
+    <p>Typeface Portfolio Page: Telling the Story of Your Typeface</p>
+    <p>Your portfolio page is not a catalog of images. It is a narrative that moves a viewer from first impression to full understanding of your typeface. Before you build anything, decide what story you are telling and what you want a visitor to remember when they leave.</p>
+    <p>Open with a hero image that earns attention.<br>The first image a someone sees sets the tone for everything after it. Choose the single image that best captures the personality of your typeface, whether that is a striking specimen, a compelling application in context, or a bold display of your most distinctive letterforms. Ask yourself: if this were the only image someone saw, would they understand what this typeface is and want to see more?</p>
+    <p>Build the middle as a sequence, not a pile.<br>Each section should hand off to the next. The content from your final presentation gives you a natural structure, and you should consider how much of it to carry over and in what order:</p>
+    <ul>
+      <li>Inspiration and research: Where did the typeface come from? Show the sources, references, and context that shaped your thinking.</li>
+      <li>Conceptual ideas: What is the core idea driving the design, and how did it develop?</li>
+      <li>Implementation: Show how the concept became form through sketches, process work, iterations, and decisions made along the way.</li>
+      <li>The typeface as a whole: Present the complete character set and all required components so a viewer sees the system, not just highlights.</li>
+      <li>Letterform highlights: Select specific letters that demonstrate what makes the face consistent as a system and unique as individual forms. Annotate where it helps.</li>
+      <li>Typed examples: Show the typeface working in text, from headlines and paragraphs to real-world applications. Specimens prove the design functions beyond the glyph chart.</li>
+    </ul>
+    <p>You do not need to include everything at equal weight. Decide which parts of your process are essential to the story and which can be condensed or left out and at what size different images / reference should be shown for hierarchy considerations.</p>
+    <p>Close with an image that resolves the story.<br>The final image is the last thing someone sees, so treat it as a conclusion rather than a place where the page simply runs out. It might be a polished application that shows the typeface in its best context, a return to the concept in its most refined form, etc. Consider how the beginning and end speak to each other, and what feeling you want to leave your audience with.</p>
+    <p>Questions to ask as you plan:</p>
+    <ol>
+      <li>What is the one-sentence story of this typeface?</li>
+      <li>Which image makes someone stop scrolling?</li>
+      <li>Does each section lead logically into the next?</li>
+      <li>Have I shown both the system (consistency) and the individual (uniqueness)?</li>
+      <li>Does my final image give a sense of completion?</li>
+    </ol>
+    <p>Think of your page as a presentation that someone navigates on their own. You will not be there to explain it, so the sequence, pacing, and imagery have to do that work for you.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="page" id="page-about" data-route="about">
+  <div class="title-band"><h1 class="display" style="color:var(--ink)">About Me</h1></div>
+  <div class="ink-band">
+    <div class="about-body">
+      <div class="about-photo"><img src="assets/about-photo.jpg" alt="Portrait of the designer on a beach"></div>
+      <div>
+        <p>I was born and raised in Reno, Nevada, where I love spending time with my four pigeons, ten chickens, cat, rabbit, and isopods and shooting film! I've been interested in design for nearly a decade and am currently pursuing a BFA in Graphic Design at the University of Nevada, Reno. Along the way, I've been recognized as an eight-time regional Scholastic Art &amp; Writing Award winner, earning one Gold Key and seven Silver Keys for art and design.</p>
+        <p><u>To me, graphic design is more than visuals; it is a powerful form of storytelling that helps small businesses grow and strengthen their communities.</u> Watching my dad pour his heart into his businesses, I saw firsthand the dedication it takes to build something from the ground up and the impact small establishments have on their communities. Now, working at Nevada Fine Arts as, a local art supply store, I continue to see how important these businesses are to the people they serve. This has further inspired my career path towards helping the local community through design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="page" id="page-contact" data-route="contact">
+  <div class="title-band">
+    <h1 class="display" style="color:var(--ink)">Contact</h1>
+    <p class="sub">Please Complete the Form Below</p>
+  </div>
+  <div class="ink-band">
+    <form class="contact-form" id="contact-form" novalidate>
+      <fieldset>
+        <legend>Name</legend>
+        <div class="row-2">
+          <div class="field"><label for="first">First Name <span class="req">(required)</span></label><input id="first" name="first" autocomplete="given-name" required></div>
+          <div class="field"><label for="last">Last Name <span class="req">(required)</span></label><input id="last" name="last" autocomplete="family-name" required></div>
+        </div>
+      </fieldset>
+      <div class="field"><label for="email"><span class="lbl-strong">Email</span> <span class="req">(required)</span></label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field"><label for="subject"><span class="lbl-strong">Subject</span> <span class="req">(required)</span></label><input id="subject" name="subject" required></div>
+      <div class="field"><label for="message"><span class="lbl-strong">Message</span> <span class="req">(required)</span></label><textarea id="message" name="message" required></textarea></div>
+      <button class="submit" type="submit">SUBMIT</button>
+      <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">© 2026 GJ</footer>
+
+<script>
+(function () {
+  // ---- Hash router ----
+  const pages = [...document.querySelectorAll('.page')];
+  const navLinks = [...document.querySelectorAll('.nav a')];
+  const workBtn = document.getElementById('work-btn');
+  const workLi = workBtn.parentElement;
+
+  function show() {
+    const route = (location.hash || '#home').slice(1);
+    let found = false;
+    pages.forEach(p => {
+      const on = p.dataset.route === route;
+      p.classList.toggle('active', on);
+      if (on) found = true;
+    });
+    if (!found) { pages.find(p => p.dataset.route === 'home').classList.add('active'); }
+    navLinks.forEach(a => {
+      if (a.getAttribute('href') === '#' + route) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    closeMenu();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+
+  // ---- Work dropdown (click / keyboard) ----
+  function closeMenu() { workLi.classList.remove('open'); workBtn.setAttribute('aria-expanded', 'false'); }
+  workBtn.addEventListener('click', () => {
+    const open = !workLi.classList.contains('open');
+    workLi.classList.toggle('open', open);
+    workBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.addEventListener('click', e => { if (!workLi.contains(e.target)) closeMenu(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenu(); workBtn.focus(); } });
+
+  // ---- Home hero slideshow ----
+  const slides = [...document.querySelectorAll('.hero .slide')];
+  const dots = document.querySelector('.hero-dots');
+  let idx = 0, timer;
+  slides.forEach((_, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.setAttribute('aria-label', 'Slide ' + (i + 1));
+    b.addEventListener('click', () => { go(i); restart(); });
+    dots.appendChild(b);
+  });
+  function go(i) {
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s, j) => s.classList.toggle('on', j === idx));
+    [...dots.children].forEach((d, j) => d.setAttribute('aria-current', j === idx ? 'true' : 'false'));
+  }
+  function restart() {
+    clearInterval(timer);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(idx + 1), 4000);
+  }
+  go(0); restart();
+
+  // ---- Detail carousel ----
+  const car = document.getElementById('poster-carousel');
+  document.querySelectorAll('.carousel-ctrls button').forEach(b => {
+    b.addEventListener('click', () => {
+      const w = car.querySelector('.slide').getBoundingClientRect().width + 29;
+      car.scrollBy({ left: w * Number(b.dataset.dir), behavior: 'smooth' });
+    });
+  });
+
+  // ---- Contact form (no backend yet) ----
+  const form = document.getElementById('contact-form');
+  const note = document.getElementById('form-note');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      note.textContent = 'Please fill in every required field with a valid email.';
+      form.querySelector(':invalid').focus();
+      return;
+    }
+    note.textContent = 'Thanks! Your message is ready to send.';
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
